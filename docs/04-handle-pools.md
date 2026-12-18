@@ -53,3 +53,15 @@ the character's skeleton/animation owner.
   docs/03.
 - no other descriptor contains the actor ids in its first 64 entries.
 
+
+## Follow-up: +0x58 code pointer and +0x08 index (same capture)
+
+- +0x08 index vs physical slot: 226 of 724 sampled entries differ -> not a simple slot index (entries can move/recycle).
+- header top-16 variants across sampled entries: 0x80 (60), 0xc0 (122), 0 (196), plus few 0xffff...
+- +0x58: 126 entries share one pointer (rva 0x30f8b3a8), 65 are 0, 10 are 0xffff, others vary.
+  rva 0x30f8b3a8 is NOT a function entry: it is 5 bytes after a call instruction inside a**handle-resolver function** whose code does:
+  mov rax,[rip+0x561035e] -> rva 0x3659b6b0 (the handle-pool global); shl r8d,6; mov rcx,[rax] (descriptor table);
+  movzx eax,r10w; and eax,0x1fff; imul eax,[r8+rcx+0x30] (stride); add rdi,[r8+rcx+0x08] (base); ...
+  i.e. the pool global -> descriptor table -> descriptor stride/base -> object path.
+  So pool #84 entries hold a code pointer into the handle-resolution routine (a continuation/callback), not a vtable.
+
