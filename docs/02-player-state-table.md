@@ -1,5 +1,7 @@
 ﻿# 02 - player-state table (32 slots x 0x370)
 
+> **Correction (docs/08):** the value at `+0x120` is a second key-stub RVA that returns the same key as `+0x124` - not an actor id. The "actor id" join was key sharing.
+
 - Image base + `0x34F047C8` holds a pointer to 32 slots of `0x370` bytes.
 - Occupied slots contain **no pointer-like fields** - only scalars and
   XOR-encoded float4 values.
@@ -27,12 +29,12 @@ blocks decode to `(0, 0, 0, 1)`.
 
 | relative to slot | content | notes |
 |---|---|---|
-| `+0x100` | encoded float4 position (root) | key stub rva at `+0x124` (and `+0x120`) |
+| `+0x100` | encoded float4 position (root) | two equivalent key-stub rvas: `+0x124` and `+0x120` (both evaluate to the same key) |
 | `+0x140` | encoded float4 torso point | ~root + 1.15 m; stub rva at `+0x164` |
 | `+0x170` | encoded float4 head point | ~root + 1.47..1.50 m; stub rva at `+0x194`; `+0x1E0` repeats head |
 | `+0x1A0` | encoded float4 top point | ~root + 1.50..1.53 m; stub rva at `+0x1C4` |
 | `+0x220`, `+0x250`, `+0x280` | unused encoded blocks | decode to (0,0,0,1); stub rvas at `+0x244`, `+0x274`, `+0x2A4` |
-| `+0x120` | u32 actor id | 13 distinct values across 15 occupied slots in one capture; 2 values repeated on duplicate slots |
+| `+0x120` | key-stub rva A (decoder reference) | NOT an actor id - evaluates to the same 64-bit key as `+0x124` for the `+0x100` block; see docs/08 |
 | `+0x130` | two small ints | e.g. 9/7, 13/13, 14/0xFFFFFFFF |
 | `+0x1D0` | unit quaternion (4f) | |
 | `+0x2C0` | float | 1.257 |

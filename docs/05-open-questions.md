@@ -30,7 +30,9 @@
    are known, but whether the +0x140 count is 32 or 64-bit and whether +0x180
    holds inline records or a pointer is not documented.
 
-6. **Static-analysis evidence wanted**: which code reads/writes the 0x370
+6. **Identity after the key-stub correction (docs/08)**: +0x120 / block+0x20 are key-stub RVAs, so there is no actor-id field known yet. Where is a character identity (actor id) actually stored, and how does a record link to the persistent skeleton/animation owner?
+
+7. **Static-analysis evidence wanted**: which code reads/writes the 0x370
    table (rva 0x34F047C8) and the actor id at +0x120; which code consumes the
    0xB50 pool entries; which code writes the 0x50 pose descriptors. The
    header of the dumped image was mangled so the disassembler import failed

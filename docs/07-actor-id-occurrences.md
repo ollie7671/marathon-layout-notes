@@ -1,5 +1,7 @@
 # 07 - everywhere the actor id occurs (full-snapshot scan)
 
+> **Correction (docs/08):** the scanned values are key-stub RVAs, not actor ids. Each hit is followed by a second key-stub RVA that returns the same key; the regions below are containers that reuse the same key-stub pairs (or stub lists). Read "actor id" below as "key-stub rva A".
+
 Scan: whole 19.24 GB single-moment capture, 4-byte aligned u32 search for the 13
 distinct actor ids from the 32-slot table. 1769 hits in total.
 

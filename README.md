@@ -39,6 +39,7 @@ No files are modified, nothing is injected, nothing is written to the process.
 - [docs/05-open-questions.md](docs/05-open-questions.md) - what is still unknown
 - [docs/06-method-notes.md](docs/06-method-notes.md) - how the values were validated (known-plaintext test, relational join, single-moment captures)
 - [docs/07-actor-id-occurrences.md](docs/07-actor-id-occurrences.md) - full-snapshot scan: where the actor id occurs (several containers share the [id][key-stub] record header)
+- [docs/08-correction-key-stub-pairs.md](docs/08-correction-key-stub-pairs.md) - **CORRECTION**: the value at +0x120 (and block+0x20) is a second key-stub RVA returning the same key as +0x124; not an actor id
 
 ## Why this repo exists
 

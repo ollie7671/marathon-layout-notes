@@ -1,5 +1,7 @@
 ﻿# 04 - handle-pool-style descriptor table
 
+> **Correction (docs/08):** the values in the 0xB50 records called "actor id" are key-stub RVAs; block+0x20 and block+0x24 both evaluate to the same XOR key. The join with the 0x370 table is key sharing, not identity.
+
 - Image base + `0x3659B6B0` -> pool object. pool+0x00 -> a descriptor table of
   0x40-byte descriptors.
 - descriptor: base pointer `+0x08`, 32-bit stride `+0x30`, 32-bit value
@@ -21,9 +23,10 @@
 
 ## Pool with stride 0xB50 (2896), descriptor id 0x2400014A
 
-Base `0x1BAF22F0300` in one run. This pool contains the actor ids from the
-0x370 player-state table (found by searching the whole capture for the 13
-distinct ids from the table; the ids appear only here).
+Base `0x1BAF22F0300` in one run. This pool contains the key-stub values that
+were previously called actor ids (the 13 distinct values at slot+0x120). They
+are decoder references: block+0x20 (previous "actor id") and block+0x24 are two
+key stubs returning the same key (docs/08).
 
 Entry shape (0xB50 bytes):
 - `+0x00` qword header with tag, e.g. `0x00800000FEEF0074`, `0x00C00001...`
@@ -38,11 +41,13 @@ Entry shape (0xB50 bytes):
   - `+0x10` 16-byte XOR-encoded float4 world position (w = 1.0), key stub rva
     at `+0x34` (block + 0x24)
   - `+0x20` 16 unknown bytes
-  - `+0x30` u32 actor id
-  - `+0x34` u32 key-stub rva
-- records sit at 0x40-aligned relative positions starting around +0x100; in a 2 MB sample
-  entries with ids held 1 to 6 of them (histogram 1:38, 2:7, 3:3, 4:1, 6:3 entries; some
-  entries have none) - count depends on capture/validation window, not verified as a cap.
+  - `+0x30` u32 key-stub rva A (same key as B; previously called actor id)
+  - `+0x34` u32 key-stub rva B
+- records sit at 0x40-aligned relative positions starting around +0x100. With the true
+  pool extent (400 entries) there are 606 records (block at record start, A at +0x20,
+  B at +0x24); all 606 have A and B returning the same key (99 distinct keys, ~6
+  records per key). The 52 "id-bearing" entries are entries whose records reuse one
+  of the 13 key-stub pairs that also appear in the 32-slot table.
 
 Decoded positions (single-moment capture):
 - one entry: (-225.617, 66.425, 9.0)
