@@ -1,5 +1,7 @@
 # 01 - projection and camera anchors
 
+> **Historical scope:** recorded build-specific observations and working labels, not a fresh validation or a current experiment plan. Null reads do not establish the camera object's lifetime. See [15 - Research baseline and next decisions](15-research-baseline-and-next-decisions.md).
+
 - Camera object chain: image base + `0x36AE5358` -> `[+0x10]` -> `[+0x8]` -> camera object.
   - view 4x4 f32 at `+0x10`
   - projection 4x4 f32 at `+0x50`

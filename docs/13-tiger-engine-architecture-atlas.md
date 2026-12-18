@@ -3,6 +3,8 @@
 Date: 2026-12-18 UTC  
 Scope: public, primarily Destiny-era architecture; no new executable or process analysis.
 
+> **Baseline update:** [14](14-siggraph-animation-architecture.md) completed the bounded slide-retrieval follow-up without obtaining deck bodies. [15](15-research-baseline-and-next-decisions.md) consolidates current conclusions and next decisions. This atlas's historical source claims and inferred diagram edges are unchanged.
+
 ## Executive summary
 
 **The strongest supported model separates logical state, evaluation work and its products. It does not identify one persistent object that must contain all animation data.**
@@ -275,7 +277,7 @@ This is a review of the notes' evidentiary status, not a reanalysis of captured 
 
 | Earlier interpretation | Status after this literature study |
 | --- | --- |
-| A shared decoder reference identifies a character | **Retracted in [08](08-correction-key-stub-pairs.md).** Key sharing is not identity. Some older wording remains in 04/05. |
+| A shared decoder reference identifies a character | **Retracted in [08](08-correction-key-stub-pairs.md).** Key sharing is not identity. Residual wording in 04/05 was corrected during [15](15-research-baseline-and-next-decisions.md). |
 | The pool note establishes a persistent actor-to-transform identity store | **Unsupported as stated.** The old identity join cannot support that conclusion after the correction. No public source repairs it. |
 | A persistent skeleton component must directly own the evaluated pose | **Unsupported assumption.** The existence, cardinality and owner of such a component remain unknown. |
 | Repeated pose-like records prove a particular frame-buffering scheme | **Unsupported.** The notes' observations do not identify producer, lifetime contract or allocator. |
@@ -285,7 +287,7 @@ This is a review of the notes' evidentiary status, not a reanalysis of captured 
 | Pool stride, a type-like tag, or shared ancestry identifies a skeleton owner | **Unsupported.** A role requires semantic evidence, not resemblance. |
 | Raw-byte import supplies a usable PE object model | **False for the tested fallback:** [10](10-ghidra-import-diagnostics.md) established a file-offset view without function semantics. |
 
-The older files were not edited by this task. The atlas does not repeat their offsets, decoding recipes or operational extraction details.
+The older files were not edited during the original report-13 task; narrow corrections were subsequently made during report 15. The atlas does not repeat their offsets, decoding recipes or operational extraction details.
 
 ## What This Research Cannot Establish About Marathon
 

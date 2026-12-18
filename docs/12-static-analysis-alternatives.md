@@ -5,6 +5,8 @@ Scope: planning from retained offline evidence and public technical documentatio
 
 ## Decision
 
+> **Roadmap update:** the atlas proposed here was completed in [13](13-tiger-engine-architecture-atlas.md); [14](14-siggraph-animation-architecture.md) records the subsequent slide-access limit. [15](15-research-baseline-and-next-decisions.md) now governs next decisions. The vendor/provider matrix below remains a dated assessment, not a fresh availability check.
+
 **Continue with a source-cited architecture study and the existing bounded PE readers. Defer another full native importer until a specific research question justifies it.**
 
 The next recommended research direction is a **public Destiny/Tiger object-and-animation architecture atlas**, with explicit historical scope and no proposed Marathon memory layouts. It can produce useful, reviewable conclusions without installing software or repeating import experiments. Existing byte and PE readers remain suitable for general format questions, subject to the address and coverage rules below.

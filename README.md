@@ -1,9 +1,14 @@
 # marathon-layout-notes
 
 Read-only data-layout notes for a 64-bit Tiger-engine game build (marathon,
-build `249798.26.12.10.2300`). Everything here was observed from external,
-read-only snapshots of the running process (single-moment captures and live
-polling) and is written up so other people can review, question or extend it.
+build `249798.26.12.10.2300`). Reports 01–08 preserve historical snapshot and
+polling observations; reports 09–14 cover offline tooling and public sources.
+Those evidence streams are distinct, and the later executable's exact match
+to the earlier research build was not independently established.
+
+**Start with [15 - Research baseline and next decisions](docs/15-research-baseline-and-next-decisions.md).**
+It governs current interpretations; earlier measurements remain historical evidence.
+[Report 08](docs/08-correction-key-stub-pairs.md) retracts the actor-ID interpretation: the observed join was key sharing.
 
 No files are modified, nothing is injected, nothing is written to the process.
 
@@ -19,7 +24,9 @@ No files are modified, nothing is injected, nothing is written to the process.
 - "single-moment capture" = a snapshot of the whole address space taken at
   one instant (used to avoid cross-read tearing).
 
-## Known anchors (relative to image base)
+## Historical observed anchors (relative to image base)
+
+Build-scoped observations, not newly verified locations or lifetime guarantees.
 
 | what | rva | notes |
 |---|---|---|
@@ -33,18 +40,27 @@ No files are modified, nothing is injected, nothing is written to the process.
 ## Documents
 
 - [docs/01-projection-and-camera.md](docs/01-projection-and-camera.md)
-- [docs/02-player-state-table.md](docs/02-player-state-table.md) - the 32 x 0x370 table, encoded values, body points, actor id
+- [docs/02-player-state-table.md](docs/02-player-state-table.md) - the 32 x 0x370 table, encoded values, body-point interpretations, decoder references
 - [docs/03-pose-descriptors.md](docs/03-pose-descriptors.md) - 0x50-byte pose descriptors, bone records, copies, joint tables
-- [docs/04-handle-pools.md](docs/04-handle-pools.md) - 0x40-byte pool descriptors, handle resolution, the 0xB50 entity-transform pool
+- [docs/04-handle-pools.md](docs/04-handle-pools.md) - 0x40-byte pool descriptors, handle resolution, the 0xB50 transform-containing pool (identity and lifetime unresolved)
 - [docs/05-open-questions.md](docs/05-open-questions.md) - what is still unknown
 - [docs/06-method-notes.md](docs/06-method-notes.md) - how the values were validated (known-plaintext test, relational join, single-moment captures)
-- [docs/07-actor-id-occurrences.md](docs/07-actor-id-occurrences.md) - full-snapshot scan: where the actor id occurs (several containers share the [id][key-stub] record header)
+- [docs/07-actor-id-occurrences.md](docs/07-actor-id-occurrences.md) - historical full-snapshot scan of shared key-stub RVAs; not an actor-identity map
 - [docs/08-correction-key-stub-pairs.md](docs/08-correction-key-stub-pairs.md) - **CORRECTION**: the value at +0x120 (and block+0x20) is a second key-stub RVA returning the same key as +0x124; not an actor id
+
+- [docs/09-offline-rea-import-assessment.md](docs/09-offline-rea-import-assessment.md) - initial import assessment
+- [docs/10-ghidra-import-diagnostics.md](docs/10-ghidra-import-diagnostics.md) - loader diagnostics and controls
+- [docs/11-pe-loader-compatibility.md](docs/11-pe-loader-compatibility.md) - compatibility limits and positive controls
+- [docs/12-static-analysis-alternatives.md](docs/12-static-analysis-alternatives.md) - dated tool decision matrix
+- [docs/13-tiger-engine-architecture-atlas.md](docs/13-tiger-engine-architecture-atlas.md) - historical architecture evidence
+- [docs/14-siggraph-animation-architecture.md](docs/14-siggraph-animation-architecture.md) - bounded slide-access investigation
+- [docs/15-research-baseline-and-next-decisions.md](docs/15-research-baseline-and-next-decisions.md) - **current baseline and priorities**
 
 ## Why this repo exists
 
-We are trying to find the persistent skeleton/animation owner object for a
-character (the stable component that owns the skeleton and animation state),
-because the evaluated pose we can currently read lives in transient, duplicated
-heap buffers. Review, corrections and pointers to similar public write-ups are
-very welcome - see docs/05.
+The current goal is to distinguish logical identity, animation continuity,
+asset ownership and evaluated outputs. Historical notes report duplicate
+pose-like records at changing addresses; that does not establish their exact
+lifetime or require one persistent skeleton/animation owner. Current work is
+documentation and public or independently authored material, not renewed
+protected-state extraction. See report 15 for the evidence boundaries.

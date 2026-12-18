@@ -1,10 +1,11 @@
 ﻿# 02 - player-state table (32 slots x 0x370)
 
-> **Correction (docs/08):** the value at `+0x120` is a second key-stub RVA that returns the same key as `+0x124` - not an actor id. The "actor id" join was key sharing.
+> **Correction ([08](08-correction-key-stub-pairs.md)):** the value at `+0x120` is a second key-stub RVA that returns the same key as `+0x124` - not an actor id. The "actor id" join was key sharing. See [15 - Research baseline and next decisions](15-research-baseline-and-next-decisions.md) for current confidence and lifetime limits.
 
 - Image base + `0x34F047C8` holds a pointer to 32 slots of `0x370` bytes.
-- Occupied slots contain **no pointer-like fields** - only scalars and
-  XOR-encoded float4 values.
+- No ordinary pointer-like fields were identified in the inspected occupied
+  slots; scalars and XOR-encoded float4 values were recorded. This is not proof
+  that no indirect association or unrecognized field exists.
 - Empty slots are zero (only a 7-byte header remains).
 
 ## Encoded float4 pattern
@@ -12,8 +13,9 @@
 Every encoded float4 block at slot-relative address `+B`:
 
 - `+B`      : 16 bytes = float4 `(x, y, z, w)` XOR a 64-bit key applied to both qwords
-- `+B+0x20` and `+B+0x24` : two copies of a 32-bit rva of a tiny code fragment
-  (the "key stub"). Both stubs return the same 64-bit key.
+- `+B+0x20` and `+B+0x24` : two 32-bit RVAs of distinct tiny code fragments
+  (the "key stubs"), not copies of one RVA. Both tested stubs return the same
+  64-bit key; report 08 establishes the scope of that result.
 
 The stub is obfuscated arithmetic only (mov/xor/sub/rol, junk short jumps
 over bytes, trampolines into further stubs). It takes no arguments, reads no
@@ -26,6 +28,10 @@ same rva, and stable over minutes.
 blocks decode to `(0, 0, 0, 1)`.
 
 ## Fields
+
+Body-point names below are interpretations of the recorded geometry, not a
+verified bone mapping or authoritative gameplay schema. Slot and object
+lifetimes were not established by these observations.
 
 | relative to slot | content | notes |
 |---|---|---|

@@ -1,5 +1,7 @@
 # 08 - CORRECTION: the "actor id" at +0x120 is a second key-stub RVA
 
+> Current synthesis: [15 - Research baseline and next decisions](15-research-baseline-and-next-decisions.md). The results below are retained historical tests, not rerun measurements.
+
 Status: decisive test passed. The 32-bit value at slot +0x120 (previously
 called "actor id") and the value at +0x124 are **both** key-fragment RVAs that
 return the **same** 64-bit XOR key for the block at +0x100. Likewise in the
@@ -70,12 +72,13 @@ same stub pair reused, i.e. same key.
   character identity is carried by it.
 - "The 13 actor ids appear only in the 0xB50 pool": they appear wherever the
   same key-stub pair is used (see docs/07) - several containers reuse keys.
-- Still unknown: where the persistent skeleton/animation owner lives and how
-  it is linked to a character. The key-stub records only carry obfuscated
+- Still unknown: how animation continuity and skeleton resources are owned
+  and associated with a character. One common persistent owner is not established. The key-stub records only carry obfuscated
   float4 transforms (plus 16 unknown bytes).
 - The 0x7FF7623D7000 region (0x40-byte records [A][B][0][0], 64-bit key copied
   twice at +0x20/+0x28, 48 bytes of blocks at +0x50) stores precomputed keys
-  next to stub pairs - consistent with a key cache/table, not live state.
+  next to stub pairs - consistent with a key cache/table interpretation.
+  Its semantic authority and lifetime are not established by that pattern.
 - Descriptor table: 374 "valid-looking" descriptors were counted up to index
   1500, but the resolver's descriptor index is 10 bits (0-1023). Descriptors
   above 1023 are not reachable through that resolver; keep as open question.
