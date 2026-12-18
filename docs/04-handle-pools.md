@@ -11,7 +11,13 @@
   8544, 524440.
 - handle resolution observed in a decrypt routine: `index = handle & 0x1fff`,
   object = `descriptor.base + index * descriptor.stride`; the descriptor index
-  comes from higher handle bits.
+  comes from higher handle bits (exact layout in the section below).
+- the descriptor table is sparse and much larger than the ~105 non-zero
+  descriptors seen by eye: 374 valid descriptors were found up to index 1500
+  (blocks 0-127, 832-1023, 1152-1535), so the table has up to 1024 slots
+  (10-bit descriptor index) and pool ids encode a class + sequence
+  (e.g. 0x24000148, 0x24000149, 0x2400014a, 0x2400014b for descriptors 82,
+  83, 84, 85).
 
 ## Pool with stride 0xB50 (2896), descriptor id 0x2400014A
 
@@ -70,3 +76,40 @@ the character's skeleton/animation owner.
   site / continuation inside that routine (not a vtable, not a function entry); whether it is
   deliberately stored, part of execution state, or a leftover is unverified.
 
+## Handle bit layout (from the resolver code)
+
+The resolver around rva 0x30F8B3A8 reads a 32-bit handle (`r10d`) and computes:
+
+```
+eax = handle >> 13 (arithmetic, 32-bit)
+r8d = (eax | 0x0FFC0000) >> 18
+r8d &= eax & 0xFFFF                 ; = (handle >> 13) & 0x3FF
+r8d <<= 6                           ; descriptor index * 0x40
+rcx = [pool_global] ; rcx = [rcx]   ; descriptor table
+stride = [rcx + r8 + 0x30]
+base   = [rcx + r8 + 0x08]
+object = base + (handle & 0x1FFF) * stride
+```
+
+- entry index = `handle & 0x1FFF` (13 bits, so at most 8192 entries per pool)
+- descriptor index = `(handle >> 13) & 0x3FF` (10 bits; the or/shr/and is an
+  obfuscated 10-bit mask)
+- remaining top 9 bits (`handle >> 23`): vary between references; values seen
+  are all odd (3, 7, 15, 47, 73, 85, 149, 199, 217...) - probably a
+  generation/type tag
+- `0xFFFFFFFF` is the null sentinel.
+- pool extents from consecutive bases: desc 82 ~2057 entries, 83 ~2057,
+  84 = 400 entries, 85 = 513, 86 = 517, 87 = 96, 88 = 102. Pools 82-89 are
+  back-to-back in one 55 MB region.
+
+## References to pool 84 objects
+
+- Pool 85 (stride 0x44, id 0x2400014b) entries have a float at `+0x10`
+  (10, 15, 20, 25, 30, 35, 50, 55, 80, 100, FLT_MAX seen) and a handle at
+  `+0x14`: 263 of its 513 entries point at 140 distinct pool-84 entries
+  (40 of those are id-bearing); the top 9 handle bits are odd there too.
+- Searching the whole capture for exact low-23-bit handle values of the 52
+  id-bearing pool-84 entries gave 1816 hits; 51 of 52 entries are referenced
+  at least once; most hits sit in regions near 0x1BAE95... (arrays of
+  handle-like dwords) - attribution to a specific pool descriptor there is
+  still open.

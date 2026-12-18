@@ -38,6 +38,7 @@ No files are modified, nothing is injected, nothing is written to the process.
 - [docs/04-handle-pools.md](docs/04-handle-pools.md) - 0x40-byte pool descriptors, handle resolution, the 0xB50 entity-transform pool
 - [docs/05-open-questions.md](docs/05-open-questions.md) - what is still unknown
 - [docs/06-method-notes.md](docs/06-method-notes.md) - how the values were validated (known-plaintext test, relational join, single-moment captures)
+- [docs/07-actor-id-occurrences.md](docs/07-actor-id-occurrences.md) - full-snapshot scan: where the actor id occurs (several containers share the [id][key-stub] record header)
 
 ## Why this repo exists
 
