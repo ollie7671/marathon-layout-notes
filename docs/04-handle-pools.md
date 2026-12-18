@@ -34,8 +34,9 @@ Entry shape (0xB50 bytes):
   - `+0x20` 16 unknown bytes
   - `+0x30` u32 actor id
   - `+0x34` u32 key-stub rva
-- records sit at 0x40-aligned relative positions starting around +0x100; an entry holds
-  1-8 records (some entries none).
+- records sit at 0x40-aligned relative positions starting around +0x100; in a 2 MB sample
+  entries with ids held 1 to 6 of them (histogram 1:38, 2:7, 3:3, 4:1, 6:3 entries; some
+  entries have none) - count depends on capture/validation window, not verified as a cap.
 
 Decoded positions (single-moment capture):
 - one entry: (-225.617, 66.425, 9.0)
@@ -56,12 +57,16 @@ the character's skeleton/animation owner.
 
 ## Follow-up: +0x58 code pointer and +0x08 index (same capture)
 
-- +0x08 index vs physical slot: 226 of 724 sampled entries differ -> not a simple slot index (entries can move/recycle).
+- +0x08 index vs physical slot: 226 of 724 sampled entries differ -> not always the physical
+  slot; recycling or movement of entries is a hypothesis, not established.
 - header top-16 variants across sampled entries: 0x80 (60), 0xc0 (122), 0 (196), plus few 0xffff...
 - +0x58: 126 entries share one pointer (rva 0x30f8b3a8), 65 are 0, 10 are 0xffff, others vary.
+  Unverified storage purpose: could be a stored callback, a saved return address, or a leftover value.
   rva 0x30f8b3a8 is NOT a function entry: it is 5 bytes after a call instruction inside a**handle-resolver function** whose code does:
   mov rax,[rip+0x561035e] -> rva 0x3659b6b0 (the handle-pool global); shl r8d,6; mov rcx,[rax] (descriptor table);
   movzx eax,r10w; and eax,0x1fff; imul eax,[r8+rcx+0x30] (stride); add rdi,[r8+rcx+0x08] (base); ...
   i.e. the pool global -> descriptor table -> descriptor stride/base -> object path.
-  So pool #84 entries hold a code pointer into the handle-resolution routine (a continuation/callback), not a vtable.
+  rva 0x30f8b3a8 sits 5 bytes after a call instruction, so it is consistent with a return
+  site / continuation inside that routine (not a vtable, not a function entry); whether it is
+  deliberately stored, part of execution state, or a leftover is unverified.
 
