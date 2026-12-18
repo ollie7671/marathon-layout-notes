@@ -10,7 +10,7 @@ to the earlier research build was not independently established.
 It governs current interpretations; earlier measurements remain historical evidence.
 [Report 08](docs/08-correction-key-stub-pairs.md) retracts the actor-ID interpretation: the observed join was key sharing.
 
-No files are modified, nothing is injected, nothing is written to the process.
+No proprietary files are modified, nothing is injected, nothing is written to the game process.
 
 ## Conventions
 
@@ -55,6 +55,8 @@ Build-scoped observations, not newly verified locations or lifetime guarantees.
 - [docs/13-tiger-engine-architecture-atlas.md](docs/13-tiger-engine-architecture-atlas.md) - historical architecture evidence
 - [docs/14-siggraph-animation-architecture.md](docs/14-siggraph-animation-architecture.md) - bounded slide-access investigation
 - [docs/15-research-baseline-and-next-decisions.md](docs/15-research-baseline-and-next-decisions.md) - **current baseline and priorities**
+- [docs/16-animation-lifetime-reference-model.md](docs/16-animation-lifetime-reference-model.md) - independently authored C++ lifetime model; six passing experiments
+- [Reference implementation](examples/animation-lifetime-reference/README.md) - source, build instructions and test traces
 
 ## Why this repo exists
 

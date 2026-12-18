@@ -1,0 +1,41 @@
+Recorded on 2026-12-18 UTC
+Windows x64; MSVC 19.44.35229.0; CMake/CTest 3.31.6-msvc6
+Release C++17; /W4 /WX /permissive-; NDEBUG-safe checks
+CTest: 6/6 passed, exit 0; 101 checks, 0 failures
+The following application lines were extracted from the verbose CTest output.
+Machine paths, CTest prefixes and nondeterministic elapsed times were omitted.
+
+A/identity entity-slot=0 reused: id=1 -> id=2; stale lookup rejected; old output still id=1
+A/identity old consumer pins pose-slot=0; new evaluation blocked
+A/identity old consumer finished; same pose-slot=0 now publishes id=2
+PASS A/identity
+checks=14; failures=0
+A/sharing shared-definition=paper-bird; steps=(0,10) -> (1,11); first-x=(11,21)
+A/sharing external definition and both owners released; consumers keep resource valid
+A/sharing last consumer finished; resource expired; leased-slots=0
+PASS A/sharing
+checks=13; failures=0
+A/copies 2 equivalent copies in distinct slots; 3 consumers; producer destroyed
+A/copies owner-retained=1; leased-slots=2; consumers read step=1
+A/copies same-copy consumers finished; leased-slots=2; other copy still valid
+A/copies all consumers finished; leased-slots=1
+A/copies owner released if needed; same pose-slot=0 reused for step=2
+PASS A/copies
+checks=24; failures=0
+B/identity entity-slot=0 reused: id=1 -> id=2; stale lookup rejected; old output still id=1
+B/identity old consumer pins pose-slot=0; new evaluation blocked
+B/identity old consumer finished; same pose-slot=0 now publishes id=2
+PASS B/identity
+checks=14; failures=0
+B/sharing shared-definition=paper-bird; steps=(0,10) -> (1,11); first-x=(11,21)
+B/sharing external definition and both owners released; consumers keep resource valid
+B/sharing last consumer finished; resource expired; leased-slots=0
+PASS B/sharing
+checks=13; failures=0
+B/copies 2 equivalent copies in distinct slots; 3 consumers; producer destroyed
+B/copies owner-retained=0; leased-slots=2; consumers read step=1
+B/copies same-copy consumers finished; leased-slots=1; other copy still valid
+B/copies all consumers finished; leased-slots=0
+B/copies owner released if needed; same pose-slot=0 reused for step=2
+PASS B/copies
+checks=23; failures=0
