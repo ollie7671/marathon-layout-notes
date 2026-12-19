@@ -1,8 +1,8 @@
-﻿# 09 - skeleton object (3x4 bone matrices) and the pose chain
+﻿# 21 - skeleton object (3x4 bone matrices) and the pose chain
 
-Status: **derived from static analysis of a third-party DMA tool payload** (2026-12-19); see docs/15 for current evidence boundaries.  \nOriginal note: **derived from static analysis** of a third-party tool's payload
-(DMA cheat, its native module was read locally, offline; no game code was
-run or modified).  The layout below is what that consumer expects from the
+Status: **derived from static analysis of a third-party DMA tool payload** (2026-12-19); see docs/15 for current evidence boundaries.
+
+The payload module was read locally, offline; no game code was run or modified.  The layout below is what that consumer expects from the
 game; the skeleton object has **not yet been confirmed in a live snapshot**
 (see "snap checks" at the end and docs/05).
 
@@ -93,4 +93,5 @@ otherwise not decoded.
 - who fills the `0x180`-stride source records / where the skeleton pointer
   comes from (game global? handle? component list?).
 - a live/local confirmation of a skeleton object and its owner pointer.
+
 
