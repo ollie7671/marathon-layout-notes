@@ -66,3 +66,19 @@ validation rules and the snap9 checks.  Still open: the producer of the
 this belongs to the animation-ownership questions above (1, 5, 7) is
 unresolved; it is recorded here as a dated lead, not as a validated fact about
 this build.
+
+## Update 2026-12-19 (evening) - skeleton object confirmed live in the tool's heap
+
+With the tool's chams pose path active, the skeleton object was validated live
+in the tool process (not yet in raw target memory): its global state at
+payload RVA 0xbcf980 holds at `+0xe8` a vector of 0x180-byte animated-skeleton
+records; each record has `+0x10` = handle (matches the tool's skeleton list),
+`+0x110` = skeleton object pointer (gate bytes `+0x161` = 1, `+0x15a` = 0),
+`+0x00` = f32 x,y,z.  The pointed object is `{u32 type_id = 0x80AA0D7A,
+u32 N = 81, u32 vertex_count = 26, u32 pad, ptr@+0x10, end@+0x18 = ptr +
+N*0x30, cap@+0x20}`; the bone array holds N x 0x30-byte 3x4 f32 matrices.
+All live records validated.  The 0x7a0 entity records in `state+0xd0` had
+`+0x110` = 0; the `+0xC8` source-record copy belongs to a separate table.
+Still open: the target-side (game memory) source pointer/offset for the
+skeleton objects - needed for a standalone ESP without the tool.  Full
+details in [docs/21](21-skeleton-object-and-pose-chain.md).
