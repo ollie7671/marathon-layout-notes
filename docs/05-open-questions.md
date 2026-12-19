@@ -43,3 +43,26 @@
    found valid top-level PE structure in the supplied file, nested delay-import
    anomalies and expensive loader markup; it did not establish the earlier
    dump's identity. No complete native import or ownership semantics followed.
+
+---
+
+## Update 2026-12-19 - skeleton object lead (docs/21)
+
+Offline static analysis of a third-party DMA tool's payload (its native module
+was read locally; nothing was run or modified) gives a concrete lead for a
+skeleton representation.  The payload resolves the player-state table, the
+handle pool and a "master table" (roster table at `0x34600F28`, stride 0x150,
+count 4983, snapshot-scoped) by byte signatures in the unpacked game .text,
+and expects a **skeleton object** `{u32 rig id, u32 bone count N, ?, ptr,
+end}` with `N x 0x30`-byte 3x4 bone matrices at `ptr` (`(end - ptr) >> 2 ==
+N * 12`), reached through `+0x110` of its own 0x7a0 entity record (copied
+from `+0xC8` of a 0x180-stride source record; a refcounted handle at +0xD0
+goes to +0x118, world position from +0xD8/+0xE0 goes to +0x120/+0x128).
+Combination: `M_out[i] = M_skel[remap[i]] * M_bind[i] * root` then a world
+position delta is added to the translation column.  See
+[docs/21](21-skeleton-object-and-pose-chain.md) for the full layout,
+validation rules and the snap9 checks.  Still open: the producer of the
+0x180-stride records and a live confirmation of a skeleton object.  Whether
+this belongs to the animation-ownership questions above (1, 5, 7) is
+unresolved; it is recorded here as a dated lead, not as a validated fact about
+this build.

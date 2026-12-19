@@ -34,8 +34,9 @@ Build-scoped observations, not newly verified locations or lifetime guarantees.
 | camera object fields | | view 4x4 f32 @ `+0x10`, projection 4x4 f32 @ `+0x50`, position 3f @ `+0xBE0` |
 | view-projection matrix | `0x3526EF50` | 16 f32, row-major, transposed convention (clip = M * [x,y,z,1]) |
 | local player position | `0x369A9560` | float4 (x,y,z,1) |
-| player-state table | `0x34F047C8` | pointer -> 32 slots x `0x370` bytes |
+| player-state table | `0x34F047C8` | pointer -> 32 slots x `0x370` bytes (header `0x34F047C0`: ptr@+8, stride@+0x10, count@+0x14) |
 | handle-pool global | `0x3659B6B0` | -> pool object; pool+0 -> descriptor table (0x40-byte descriptors) |
+| "master table" (roster/name table) | `0x34600F28` | header: ptr 0x1BBE22CEE80, stride `0x150`, count 4983 (seen in one snapshot; not decoded) |
 
 ## Documents
 
@@ -56,6 +57,8 @@ Build-scoped observations, not newly verified locations or lifetime guarantees.
 - [docs/14-siggraph-animation-architecture.md](docs/14-siggraph-animation-architecture.md) - bounded slide-access investigation
 - [docs/15-research-baseline-and-next-decisions.md](docs/15-research-baseline-and-next-decisions.md) - **current baseline and priorities**
 - [docs/16-animation-lifetime-reference-model.md](docs/16-animation-lifetime-reference-model.md) - independently authored C++ lifetime model; six passing experiments
+- [docs/17-binary-ninja-feasibility.md](docs/17-binary-ninja-feasibility.md) ... [docs/20-binary-ninja-function-completion.md](docs/20-binary-ninja-function-completion.md) - Binary Ninja database/decompiler validation reports
+- [docs/21-skeleton-object-and-pose-chain.md](docs/21-skeleton-object-and-pose-chain.md) - skeleton object `{u32 id, u32 N, ptr, end}` with `N x 0x30` 3x4 bone matrices (`+0x110` on a 0x7a0 entity record); activation signatures for player-state / master-table / handle-pool globals (static analysis of a third-party payload, game-side confirmation pending)
 - [Reference implementation](examples/animation-lifetime-reference/README.md) - source, build instructions and test traces
 
 ## Why this repo exists
