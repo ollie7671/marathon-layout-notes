@@ -82,3 +82,21 @@ All live records validated.  The 0x7a0 entity records in `state+0xd0` had
 Still open: the target-side (game memory) source pointer/offset for the
 skeleton objects - needed for a standalone ESP without the tool.  Full
 details in [docs/21](21-skeleton-object-and-pose-chain.md).
+
+## Update 2026-12-20 - direct skeleton component chain found and live-verified (docs/22)
+
+Following a colleague's hint that the skeleton handle's 0x20-byte record
+carries a self-relative back-pointer (`component = rawEntry - int32(rawEntry+8
+& mask)`), the skeleton data source is solved in target memory without any
+third-party tool: PlayerArray slot +0x90 pose handle -> descriptor row (id
+0x80872, stride 0x150) -> SObject (self handle +0x0C, skeleton handle +0x4C,
+entity quaternion +0xC0) -> skeleton descriptor (rows 964/963, id
+0x209087a/b, stride 0x20, mask 0xFFFFFFFF) -> back-pointer -> pose component
+(countA +0x220, countB +0x250, bones +0x260, 0x20-byte [unit quat][local xyz,
+1.0] records) -> world = PlayerArray root + qrot(SObject quat, local).  Local
+rig bone counts 26/28/30/40 are character models, not player/AI.  Still open:
+the colleague-supplied player-object fields (encrypted name at +0x253A,
+health/shield handles at +0x7688/+0x77C0 -> component +0x1058/+0xF78/+0xDC8)
+lack a known base pointer; player vs AI classification and loot/container/NPC
+sources are still open.  Details, 14-joint tables, camera two-object
+projection/dynamic-FOV notes and the update-recovery recipe are in docs/22.

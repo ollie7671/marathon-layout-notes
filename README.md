@@ -59,6 +59,7 @@ Build-scoped observations, not newly verified locations or lifetime guarantees.
 - [docs/16-animation-lifetime-reference-model.md](docs/16-animation-lifetime-reference-model.md) - independently authored C++ lifetime model; six passing experiments
 - [docs/17-binary-ninja-feasibility.md](docs/17-binary-ninja-feasibility.md) ... [docs/20-binary-ninja-function-completion.md](docs/20-binary-ninja-function-completion.md) - Binary Ninja database/decompiler validation reports
 - [docs/21-skeleton-object-and-pose-chain.md](docs/21-skeleton-object-and-pose-chain.md) - skeleton object `{u32 id, u32 N, ptr, end}` with `N x 0x30` 3x4 bone matrices (`+0x110` on a 0x7a0 entity record); activation signatures for player-state / master-table / handle-pool globals (static analysis of a third-party payload, game-side confirmation pending)
+- [docs/22-direct-skeleton-component-chain.md](docs/22-direct-skeleton-component-chain.md) - live-verified direct skeleton chain: PlayerArray slot +0x90 handle -> pose entity (SObject) -> skeleton handle -> back-pointer -> pose component (+0x220/+0x250 counts, +0x260 bone records), entity quaternion +0xC0, local-rig 14-joint tables (26/30/40 bones), camera two-object aspect/dynamic-FOV notes, colleague-supplied name/health/shield fields (base object open), update-recovery recipe
 - [Reference implementation](examples/animation-lifetime-reference/README.md) - source, build instructions and test traces
 
 ## Why this repo exists
