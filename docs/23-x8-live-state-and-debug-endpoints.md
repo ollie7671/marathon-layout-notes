@@ -204,6 +204,28 @@ open until a base object is identified; `/memsearch`, `/read` and
 while the tool is attached, so the chain can be verified directly next
 time a match is live.
 
+## 5b. AI entity chain via the master-table pool (live-observed)
+
+- The `/ai` handle is a poolB handle (docs/04 decode): e.g. handle
+  `0x76F804AE` -> desc row `0x3C0`, slot `0x4AE`, descriptor
+  `{base 0x1338B342D00, stride 0x20, mask 0xFFFFFFFF, id 0x209087E}`;
+  back-pointer -> AI entity component `0x1338DDE08F0`.
+- component `+0x04` = `def_id` (`0x80A97319` UESC Grenadier), `+0x30`
+  `0x80A961F3`, `+0x34` `0x80809FB7`, `+0x1F18` = float 1.0 (health;
+  matches "Health layout found AI ... anchor=+0x1F18").  Position floats
+  around `+0x8F0`/`+0x910`/`+0xB20` (not fully pinned; anchors
+  +0x2278/+0x22D8 appear for other AI).
+- Handle source: **master-table pool** `0x1338AD9EE80` (stride 0x150,
+  count 0x2000): entry 3434 @ `0x1338AEB89A0` carries the AI handle at
+  **+0x4C** (hit `0x1338AEB89EC`), type hash `0x80A8E093` at +0x80,
+  self handle at +0x0C, unit-quat-like floats at +0xC0 - same 0x150
+  SObject shape as pose entities, but the +0x4C handle points to the
+  `0x209087E` component.  `ai_pool_count 6583` equals the master header
+  `+0x18` (`0x19B7`), so the tool's AI discovery walks these 0x2000 entries.
+- AI display names are not in game memory; they are keyed by
+  `(type_hash, def_id, name_hash)` in the tool's `.rdata` (e.g. UESC
+  Recruit/Grenadier/Assault Trooper/Ghost/TOX Warden/Grenadier Cmdr).
+
 ## 6. Reproduce
 
 `python scripts/x8_live_capture.py --out <dir>` (DMA-Base) fetches every
