@@ -100,3 +100,23 @@ health/shield handles at +0x7688/+0x77C0 -> component +0x1058/+0xF78/+0xDC8)
 lack a known base pointer; player vs AI classification and loot/container/NPC
 sources are still open.  Details, 14-joint tables, camera two-object
 projection/dynamic-FOV notes and the update-recovery recipe are in docs/22.
+
+## Update 2026-12-20 - x8 live state + debug endpoints (docs/23)
+
+While a third-party DMA tool was attached, its payload state (RVA 0xCC2DF8)
+was read from its process and all its localhost debug-HTTP endpoints
+(port 27183) were captured.  Resolved anchors in the state: game base,
+PlayerArray header (0x34F047C0), master/roster header (0x34600F28..0x38),
+handle-pool global (0x3659B6B0); cached vectors: 32 x 0x370 PlayerArray
+copy, 0x180 AI records (handle +0x10, type_hash +0x18, def_id +0x1C,
+name_hash +0x20, name +0x24), 0x180 world objects, 0x150 SObjects.
+Decoded HTTP structures give players (names, normalized health/shield,
+downed, shell, backpack, weapon, pose_handle, entity_root = slot row),
+AI list, loot, hulls/skeletons, doors, quests.  Health layouts are
+signature-validated stat tables with per-entity anchors (player
++0x1968..+0x2098, AI +0x1F18/+0x2278/+0x22D8).  Names are plain ASCII in a
+heap name cluster (0x13209931148..0x13209932A38, name at block+0x30).
+The colleague's fixed player-object fields (+0x253A/+0x7688/+0x77C0) are
+not used by this payload build and stay open; the tool's HTML
+/read,/readrva,/memsearch provide a read bridge to the game memory while
+it is attached for verifying them.  Details in docs/23.
